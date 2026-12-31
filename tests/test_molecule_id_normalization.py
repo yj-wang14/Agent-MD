@@ -15,8 +15,8 @@ def load_module(name: str, rel_path: str):
     return module
 
 
-prepare_mt_data = load_module("prepare_mt_data_for_tests", "scripts/preparation/prepare_mt_data.py")
-check_lammps_data = load_module("check_lammps_data_for_tests", "scripts/validation/check_lammps_data.py")
+prepare_mt_data = load_module("prepare_mt_data_for_tests", "scripts/prepare_mt_data.py")
+check_lammps_data = load_module("check_lammps_data_for_tests", "scripts/check_lammps_data.py")
 
 
 def test_normalize_molecule_ids_assigns_two_clay_bodies_water_from_three_and_ions_zero() -> None:

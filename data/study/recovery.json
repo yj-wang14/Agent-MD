@@ -1,0 +1,73 @@
+{
+  "pause": {
+    "blocked_reason": "max_total_steps_per_rh",
+    "criteria": {
+      "basal": true,
+      "external": true,
+      "fatal_errors_ok": true,
+      "interlayer": false,
+      "ion_count_stable": true,
+      "monitor_history_continuous": true,
+      "partial_rows_ok": true,
+      "temperature_sanity": true,
+      "total": false,
+      "valid_restart": true,
+      "water_sum_consistency": true
+    },
+    "duplicate_monitor_rows": 18,
+    "fatal_errors": [],
+    "final1m_delta_basal_fit": -0.058782796843869584,
+    "final1m_delta_external_fit": 2.490228334539694,
+    "final1m_delta_interlayer_fit": -9.690728433243182,
+    "final1m_delta_total_fit": -7.2005000987034355,
+    "final_basal_spacing": 12.9172,
+    "final_external_water": 51.0,
+    "final_interlayer_water": 79.0,
+    "final_step": 60100000,
+    "final_total_water": 130.0,
+    "fit_points": 1001,
+    "ion_values_seen": [
+      16
+    ],
+    "monitor": "examples/Mt_K_LC040_N16/rh_0p30_from_strict_rh09/monitor_gcmc_rh0p30.dat",
+    "partial_or_malformed_monitor_rows": 0,
+    "passed": false,
+    "rh": 0.3,
+    "rh_tag": "rh0p30",
+    "run_dir": "examples/Mt_K_LC040_N16/rh_0p30_from_strict_rh09",
+    "source_restart_file": "examples/Mt_K_LC040_N16/rh_0p30_from_strict_rh09/restart.gcmc_rh0p30.60100000",
+    "system_id": "Mt_K_LC040_N16",
+    "temperature_max": 352.757,
+    "temperature_min": 248.874
+  },
+  "supervisor_lines": {
+    "411": "[2026-07-03T16:12:04+08:00] ANALYZE Mt_K_LC040_N16 rh0p30: step=60100000 passed=False deltas=[-7.2005000987034355, -9.690728433243182, 2.490228334539694, -0.058782796843869584]",
+    "412": "[2026-07-03T16:12:04+08:00] BLOCK Mt_K_LC040_N16 rh0p30: max_total_steps_per_rh",
+    "413": "[2026-07-03T16:12:04+08:00] START Mt_Ca_LC040_N8 rh0p30 in.gcmc_rh0p30_initial",
+    "1051": "[2026-07-06T20:45:34+08:00] ANALYZE Mt_K_LC040_N16 rh0p30: step=60100000 passed=False deltas=[-7.2005000987034355, -9.690728433243182, 2.490228334539694, -0.058782796843869584]",
+    "1052": "[2026-07-06T20:45:34+08:00] START Mt_K_LC040_N16 rh0p30 in.gcmc_rh0p30_segment_009",
+    "1053": "[2026-07-06T21:26:12+08:00] CHECK Mt_K_LC040_N16 rh0p30 in.gcmc_rh0p30_segment_009: alive=True log_size=90144 growth=NA fatal_hits=[]",
+    "1099": "[2026-07-07T00:33:11+08:00] ANALYZE Mt_K_LC040_N16 rh0p30: step=66100000 passed=True deltas=[3.940335113987814, 4.402232498040863, -0.4618973840530527, 0.0824763200870996]",
+    "1100": "[2026-07-07T00:33:11+08:00] START Mt_K_LC040_N16 rh0p10 in.gcmc_rh0p10_initial"
+  },
+  "restart_observations": [
+    {
+      "source": "in.gcmc_rh0p30_segment_008.stdout",
+      "line": 483,
+      "step": 60100000,
+      "total": 130.0,
+      "interlayer": 79.0,
+      "external": 51.0,
+      "basal": 12.917156
+    },
+    {
+      "source": "in.gcmc_rh0p30_segment_009.stdout",
+      "line": 83,
+      "step": 60100000,
+      "total": 130.0,
+      "interlayer": 79.0,
+      "external": 51.0,
+      "basal": 12.917156
+    }
+  ]
+}

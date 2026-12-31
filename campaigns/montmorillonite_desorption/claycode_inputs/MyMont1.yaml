@@ -1,0 +1,16 @@
+# Minimal study settings reconstructed from the generated builder inputs.
+# The planner replaces SYSNAME and CLAY_COMP separately for each system.
+BUILD: new
+SYSNAME: Mt
+OUTPATH: .
+CLAY_COMP: exp_clay.csv
+CLAY_TYPE: D21
+X_CELLS: 5
+Y_CELLS: 4
+N_SHEETS: 2
+IL_SOLV: true
+SPACING_WATERS: 10
+BOX_HEIGHT: 150.0
+BULK_SOLV: false
+BULK_IONS: {Na: 0.1, Cl: 0.05}
+GMX: gmx

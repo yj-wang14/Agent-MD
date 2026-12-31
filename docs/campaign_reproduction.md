@@ -1,3 +1,9 @@
 # Campaign reproduction
 
-The release candidate supports inspection and validation of campaign logic but does not contain the large restart/trajectory workspaces or currently unresolved third-party preparation assets needed to rerun the complete production campaign. Inspect `campaigns/montmorillonite_desorption/campaign.yaml` and its five case files. Use dry-run modes for file generation or submission where available. Do not treat privacy-safe public path fields as original production paths.
+From the repository root, follow the [installation instructions](../README.md#check-the-study-offline)
+and run `python -m study.verify` to check the inputs, numerical results and
+restart accounting without launching a simulation. The [study guide](../study/README.md)
+distinguishes the historical framework defaults from the criteria used in the study.
+
+Rebuilding the systems and running new trajectories requires external tools,
+force-field parameters and a local workspace. Use dry-run modes where available.

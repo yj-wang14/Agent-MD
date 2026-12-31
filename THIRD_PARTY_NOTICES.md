@@ -1,6 +1,6 @@
 # Third-party notices
 
-LAMMPS and ClayCode are external scientific software and are not bundled with this repository. ClayFF parameters, ClayCode preparation assets, production structures, and other third-party scientific data are not included.
+LAMMPS, ClayCode and GROMACS are external scientific software and are not bundled here. This repository contains study-specific builder settings and an example composition generated with Agent-MD. It does not distribute the ClayCode installation, unit-cell libraries or ClayFF parameter file. A separate archive provides selected simulation states as LAMMPS binary restart examples.
 
 The included SPC/E topology files are illustrative LAMMPS molecule templates. Users should cite the original SPC/E water model publication, verify the atom, bond, angle, charge, and type mappings for their systems, and comply with any requirements applicable to their scientific use.
 

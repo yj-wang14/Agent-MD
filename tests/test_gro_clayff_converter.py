@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 
-MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "validation" / "gro_clayff_to_lammps_v2.py"
+MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "gro_clayff_to_lammps_v2.py"
 spec = importlib.util.spec_from_file_location("gro_clayff_to_lammps_v2", MODULE_PATH)
 assert spec and spec.loader
 converter = importlib.util.module_from_spec(spec)
@@ -100,7 +100,7 @@ def test_structural_mg_remains_supported(tmp_path: Path) -> None:
 
 
 def test_prepare_type_report_keeps_structural_mg_out_of_exchangeable_ions(tmp_path: Path) -> None:
-    prepare_path = Path(__file__).resolve().parents[1] / "scripts" / "preparation" / "prepare_mt_data.py"
+    prepare_path = Path(__file__).resolve().parents[1] / "scripts" / "prepare_mt_data.py"
     prepare_spec = importlib.util.spec_from_file_location("prepare_mt_data", prepare_path)
     assert prepare_spec and prepare_spec.loader
     prepare_module = importlib.util.module_from_spec(prepare_spec)

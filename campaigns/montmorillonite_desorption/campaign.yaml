@@ -1,7 +1,10 @@
+# Historical framework configuration. Use the systems, geometry and RH path
+# for the study. The simulation_policy below is NOT the final production policy.
+# See ../../study/README.md and run_downstream_strict_production.py there.
 campaign:
   id: paper_rh_water_uptake_campaign
-  description: Paper production RH-water uptake campaign for Na/K/Ca and Na layer-charge series.
-  dry_run_only: false
+  description: Five-system desorption study. Planning example only; see study/README.md for production settings.
+  dry_run_only: true
 
 templates:
   claycode_yaml: campaigns/montmorillonite_desorption/claycode_inputs/MyMont1.yaml

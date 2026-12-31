@@ -1,4 +1,8 @@
-# Agent-MD public release audit
+# Agent-MD public release audit (v1.0.0)
+
+> Historical record for [commit e7d266b](https://github.com/yj-wang14/Agent-MD/tree/e7d266b70acc8e40f43d5ae8c7e645f2006eda47).
+> The file lists and checksums in `release_audit/` apply to that checkout only.
+> For the current data and checks, see the [study guide](study/README.md).
 
 Audit date: 2026-08-20
 

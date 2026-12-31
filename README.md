@@ -1,69 +1,88 @@
 # Agent-MD
 
-**Selective LLM Intervention with Event-Driven Escalation for Stateful GCMC–MD Campaigns**
+**Selective use of large language models for sustained automation of molecular simulation workflows**
 
-This repository accompanies the manuscript:
+How long should a simulation run, and when can the next one start? In this
+montmorillonite study, the answer depended on the water populations and basal
+spacing measured along each trajectory. The researchers selected the systems and
+approved the criteria. A large language model (LLM) helped design and implement
+the workflow and reviewed progress intermittently. The Python campaign agent
+prepared inputs, ran simulations and made routine continuation decisions.
 
-**Agent-MD: Selective LLM Intervention with Event-Driven Escalation for Stateful GCMC–MD Campaigns**
+This repository contains the framework, the study-specific analysis and
+production code, and numerical records for five systems at three relative
+humidities (RH). The [study guide](study/README.md) maps the paper to the code
+and data. The [earlier preprint](https://doi.org/10.48550/arXiv.2608.07637)
+uses a different title and figure numbering.
 
-arXiv DOI:
-https://doi.org/10.48550/arXiv.2608.07637
+## Check the study offline
 
-The repository provides the Agent-MD implementation, workflow definitions, campaign templates, schemas, and illustrative examples.
-
-Large-scale production trajectories and manuscript-specific analysis outputs are not included.
-
-The included SPC/E template is provided as an illustrative simulation template; users should cite the original SPC/E water model publication when using this model.
-
-## Repository contents
-
-This is the public Agent-MD framework repository accompanying the manuscript.
-
-Agent-MD is an architecture for stateful scientific simulation campaigns. A reasoning agent supports flexible campaign planning and event-triggered review; a persistent rule-based campaign agent selects and dispatches production actions from approved rules, task dependencies, and recorded state. Scientific computation and analysis tools remain responsible for model preparation, simulation, and analysis.
-
-Agent-MD separates LLM-based reasoning from deterministic execution. Routine campaign operations are handled through rule-based execution using persistent campaign state and provenance tracking records, while LLM reasoning is invoked only for planning or bounded review tasks.
-
-The included campaign definition is a five-system montmorillonite water-vapor desorption workflow over RH 0.9, 0.3, and 0.1. The package supports inspection of the software and campaign definitions, execution of the source-level test suite, and inspection of an illustrative event-driven reasoning replay. Large restart files, full trajectories, raw simulation workspaces, manuscript files, figures, and analysis outputs are intentionally excluded.
-
-## Layout
-
-- `mtagent/`: rule-based campaign and review-interface software
-- `campaigns/montmorillonite_desorption/`: approved campaign and five case definitions
-- `data/historical_replay/`: one illustrative event, evidence bundle, and schema-validated decision
-- `scripts/`: preparation and validation utilities
-
-## Installation
-
-The package supports editable installation from the repository root. Install the runtime dependencies with:
-
-```bash
-python -m pip install -e .
-```
-
-To include the test dependency, use:
+Use Python 3.10 or newer. From the root of a **source checkout**, in a new
+virtual environment:
 
 ```bash
 python -m pip install -e ".[dev]"
+python -m study.verify
+python -m pytest -q -rs
 ```
 
-## Tests
+Once dependencies are installed, these checks require no network connection,
+LLM, API key, ClayCode or LAMMPS. The verifier uses temporary files and prints
+a JSON summary. Expect **5 models, 15 accepted states, 10 RH transitions and
+126 contributing simulation segments** (653,521 seconds of combined runtime).
+One framework test is skipped when the external ClayFF file is absent.
 
-From the release root, run `python -m pytest`. Tests requiring external LAMMPS or ClayCode installations must be interpreted separately from source-level tests.
+The verifier regenerates the five ClayCode input pairs and the LAMMPS commands
+for each recorded segment. It checks them against hashes of the archived inputs,
+recalculates fitted changes and averages from the supplied time series, and
+checks the restart and step accounting for K–LC0.4. It does **not** run a new
+simulation, reproduce a conversation or establish thermodynamic equilibrium.
 
-## Campaign-plan dry run
+## Where to start
 
-The included campaign can be inspected through the original read-only planner entry point. This writes plan files but does not launch ClayCode, LAMMPS, or a simulation:
+| Question | Code and evidence |
+| --- | --- |
+| Why these five models? | [Design and researcher input](campaigns/montmorillonite_desorption/README.md), [system matrix](campaigns/montmorillonite_desorption/campaign.yaml) |
+| How were inputs prepared? | [Input generators](study/inputs.py), [model preparation](mtagent/prepare_case.py), [composition and checks](data/study/models.csv) |
+| How was sampling extended or stopped? | [Study driver: fit_final, analyze and run_rh_until_pass](study/run_downstream_strict_production.py), [recorded checks](data/study/checks.csv) |
+| How did the next RH start? | [RH handoff](mtagent/start_next_rh.py), [segment ledger](data/study/segments.csv) |
+| What happened when K–LC0.4 paused? | [Pause, restart and log excerpts](data/study/recovery.json), [budget regression tests](tests/test_campaign_manager.py) |
+| Can I load a saved system? | [Selected LAMMPS restart examples and instructions](study/checkpoints.md) |
+| What changed with cation and layer charge? | [Time series](data/study/series), [averages and standard deviations](data/study/averages.csv) |
+
+## Inspect the inputs and plan
+
+Use a new output directory. These commands write input and plan files only.
 
 ```bash
-python -m mtagent.plan_campaign \
-  --campaign campaigns/montmorillonite_desorption/campaign.yaml \
-  --output campaign.plan.json \
-  --markdown campaign.plan.md
+python -m study.inputs model-inputs
+python -m mtagent.plan_campaign --campaign campaigns/montmorillonite_desorption/campaign.yaml --output campaign.plan.json --markdown campaign.plan.md
 ```
 
-Missing external ClayCode or force-field assets are reported as missing or blocked tasks.
+The plan shows task dependencies, not a chronological log. The generic
+[framework](mtagent) includes earlier sampling policies and an optional Codex
+interface. For the paper's final criterion **use the study driver**, not the
+generic analyzer or case defaults. The [retrospective example](data/historical_replay)
+is not a transcript of production supervision.
 
-## External software
+## Restart examples and scope
 
-LAMMPS and ClayCode are external scientific programs and are not installed as Python dependencies. ClayFF and ClayCode preparation assets are not distributed here. The illustrative SPC/E topology template referenced by the included campaign is retained.
+The optional archive **Agent-MD-restart-examples.zip** contains 21 selected
+checkpoints, not the full restart history: five after initial equilibration,
+15 accepted states and the K–LC0.4 pause at RH 0.3. The [guide](study/checkpoints.md)
+explains how to inspect them, check the four values in Fig. 4 and Section S2
+without advancing time, or run one of the 16 supplied follow-up segments.
+The archive is not included in this checkout. You do not need it for
+`python -m study.verify`.
 
+Full atomistic reruns require external ClayCode, GROMACS, LAMMPS, compatible
+ClayFF parameters and local preparation of the simulation workspace.
+The code archive does not contain binary restarts, raw logs or private conversations.
+The records support independent **reanalysis** and the selected examples support
+continuation, not an exact replay of all trajectories.
+Software is distributed under the [MIT license](LICENSE).
+See [third-party notices](THIRD_PARTY_NOTICES.md) and [citation metadata](CITATION.cff).
+
+For the original framework snapshot accompanying the preprint, see
+[v1.0.0 (commit e7d266b)](https://github.com/yj-wang14/Agent-MD/tree/e7d266b70acc8e40f43d5ae8c7e645f2006eda47).
+The audit files under `release_audit/` describe that snapshot only.

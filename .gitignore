@@ -1,4 +1,12 @@
 # Python
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+model-inputs/
+campaign.plan.json
+campaign.plan.md
+campaigns/montmorillonite_desorption/work/
 __pycache__/
 *.pyc
 .venv/

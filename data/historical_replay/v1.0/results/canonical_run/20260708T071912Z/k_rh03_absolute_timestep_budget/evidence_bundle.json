@@ -5,13 +5,15 @@
     {
       "description": "Supervisor log through K RH0.3 max_total_steps block.",
       "evidence_path": "evidence/supervisor_k_block_tail.txt",
-      "sha256": "8885a48dfbb434872e719dd919f6cbbdaadd3790bea6963f35cc555e4e1b56bd",
+      "legacy_manifest_sha256": "8885a48dfbb434872e719dd919f6cbbdaadd3790bea6963f35cc555e4e1b56bd",
+      "sha256": "d54f27404e6652c6aae3bd56fdffd886c76a6aadebb6b4a4b5eff004b199ee6e",
       "source_path": "generated/downstream_rh03_rh01_production_supervisor.log"
     },
     {
       "description": "Status JSON containing K RH0.3 checks and strict RH0.9 source.",
       "evidence_path": "evidence/production_status_k_excerpt.json",
-      "sha256": "9938214e487b7eb408e3247150e7034a186a850d25684760d5c2d5c26a99941a",
+      "legacy_manifest_sha256": "9938214e487b7eb408e3247150e7034a186a850d25684760d5c2d5c26a99941a",
+      "sha256": "e3ea9fe3e6e8f2ff0a7dba054551c67215ecda013de811b291d7a023b9657146",
       "source_path": "generated/downstream_rh03_rh01_production_status.json"
     },
     {
