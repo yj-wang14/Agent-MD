@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 from mtagent import generate_gcmc_input
 
 
@@ -88,12 +90,16 @@ def test_dry_run_segment_steps_override_status_reports_run_1000(tmp_path, monkey
     assert status["input_file_written"] is False
 
 
-def test_non_dry_run_writes_formal_status_and_input(tmp_path, monkeypatch) -> None:
+@pytest.mark.parametrize("relative", [True, False])
+def test_non_dry_run_writes_formal_status_and_input(tmp_path, monkeypatch, relative) -> None:
     run_dir = tmp_path / "rh_0p90"
     run_dir.mkdir()
     (run_dir / "restart.gcmc_rh0p90.1600000").write_text("")
     write_decision(run_dir)
     case_path = minimal_case(tmp_path)
+    template = tmp_path / "SPCEH2O_types_8_10.txt"
+    if relative:
+        case_path.write_text(case_path.read_text().replace(str(template), template.name))
 
     run_generator_cli(
         monkeypatch,
@@ -113,6 +119,7 @@ def test_non_dry_run_writes_formal_status_and_input(tmp_path, monkeypatch) -> No
     assert status["effective_segment_steps"] == 500000
     assert input_path.exists()
     input_text = input_path.read_text()
+    assert f"molecule h2omol {template}" in input_text
     assert "run 500000" in input_text
     assert "neigh_modify every 2 delay 0 check yes" in input_text
     assert status["neighbor_settings"] == {"every": 2, "delay": 0, "check": "yes"}

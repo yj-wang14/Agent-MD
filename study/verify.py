@@ -18,6 +18,7 @@ DATA = ROOT / "data/study"
 FIELDS = {"total": "total_water", "interlayer": "interlayer_water",
           "external": "external_water", "basal": "basal_spacing"}
 RH = ("0.9", "0.3", "0.1")
+LIMITS = {"total": 5, "interlayer": 5, "external": 5, "basal": 0.1}
 
 
 def require(condition, context):
@@ -94,9 +95,13 @@ def verify_segments(state, runs, previous):
             == int(runs[-1]["retained_through"]), (sid, rh))
 
 
+def failed_criteria(fit):
+    return [key for key, limit in LIMITS.items() if not abs(fit[key]) < limit]
+
+
 def stability(fit):
     """The four numerical tests in the archived analyze(), not the file/error guards."""
-    return all(abs(fit[k]) < (0.1 if k == "basal" else 5) for k in FIELDS)
+    return not failed_criteria(fit)
 
 
 def window(trace, end, length):
@@ -105,13 +110,19 @@ def window(trace, end, length):
     return data
 
 
-def verify_trace(state, runs, checks, averages):
+def load_trace(state, runs):
     end = int(state["accepted_step"])
     trace = [{k: float(v) for k, v in r.items()} for r in rows(state["series"])]
     steps = np.arange(int(runs[0]["gcmc_start"]), end+1, 1000)
     require(np.array_equal(steps, [r["step"] for r in trace]), state["series"])
     require(all(200 <= r["temp"] <= 500 and r["interlayer"] + r["external"] == r["total"]
                 for r in trace), state["series"])
+    return trace
+
+
+def verify_trace(state, runs, checks, averages):
+    end = int(state["accepted_step"])
+    trace = load_trace(state, runs)
     require([int(c["final_step"]) for c in checks if c["passed"] == "True"] == [end], state)
     for check in checks:
         step = int(check["final_step"])

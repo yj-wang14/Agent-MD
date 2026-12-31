@@ -13,7 +13,10 @@ CAMPAIGN = ROOT / "campaigns/montmorillonite_desorption/campaign.yaml"
 def lammps_text(run):
     """Render one recorded segment in memory. Referenced restarts need not exist."""
     sid, rh = run["system_id"], float(run["rh"])
-    cfg = plan_campaign.load_yaml(CAMPAIGN.parent / "cases" / f"case.{sid}.yaml")
+    case = CAMPAIGN.parent / "cases" / f"case.{sid}.yaml"
+    cfg = plan_campaign.load_yaml(case)
+    template = (case.parent / cfg["water"]["molecule_template"]).resolve()
+    cfg["water"]["molecule_template"] = str(template)
     folder = ROOT / "examples" / sid
     steps = int(run["executed_to"]) - int(run["gcmc_start"])
     source = Path(run["read_restart"])
@@ -22,7 +25,7 @@ def lammps_text(run):
             case_cfg=cfg, repo_root=ROOT, run_dir=folder, start_source=ROOT / source,
             start_source_kind="equilibration_restart" if rh == .9 else "archived_restart",
             groups_regions=folder / "inputs" / f"{sid}_groups_regions.inc",
-            molecule_template=ROOT / cfg["water"]["molecule_template"],
+            molecule_template=template,
             rh=rh, segment_steps_override=steps,
         )
         return text

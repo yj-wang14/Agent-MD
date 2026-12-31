@@ -415,13 +415,17 @@ def main() -> None:
     if molecule_template is None:
         raise SystemExit("Missing water.molecule_template in case.yaml")
 
-    molecule_template_path = Path(molecule_template)
-    if not molecule_template_path.exists():
+    molecule_template_path = args.case.resolve().parent / molecule_template
+    # Older custom cases used paths relative to the launch directory.
+    if not molecule_template_path.is_file() and Path(molecule_template).is_file():
+        molecule_template_path = Path(molecule_template)
+    if not molecule_template_path.is_file():
         raise SystemExit(
             f"Molecule template not found: {molecule_template_path}\n"
             "Please check water.molecule_template in case.yaml."
         )
 
+    case_cfg["water"]["molecule_template"] = str(molecule_template_path.resolve())
     if args.segment_steps_override is not None and args.segment_steps_override <= 0:
         raise SystemExit("--segment-steps-override must be a positive integer.")
 

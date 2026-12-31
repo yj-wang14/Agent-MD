@@ -1,11 +1,13 @@
 """No LAMMPS, ClayCode, MPI or LLM is needed for these checks."""
 import hashlib
 import json
+from pathlib import Path
 import subprocess
 
 import pytest
 
-from study.inputs import ROOT, command_digest, generate
+from mtagent import prepare_case, run_claycode
+from study.inputs import CAMPAIGN, ROOT, command_digest, generate
 from study.verify import FIELDS, stability, verify, window
 
 
@@ -52,6 +54,24 @@ def test_restart_name_is_significant():
 def test_existing_output_directory_is_protected(tmp_path):
     with pytest.raises(FileExistsError):
         generate(tmp_path)
+
+
+def test_distributed_case_paths(tmp_path):
+    # Preview both stages without requiring ClayCode or privately supplied files.
+    models = generate(tmp_path / "model-inputs")
+    for sid in models:
+        path = CAMPAIGN.parent / "cases" / f"case.{sid}.yaml"
+        cfg = prepare_case.load_case_yaml(path)
+        builder = run_claycode.build_plan(cfg, path)
+        inputs = prepare_case.build_plan(cfg, path, ROOT)["inputs"]
+        for key in ("input_yaml", "exp_csv"):
+            assert (tmp_path / builder[key].relative_to(ROOT)).is_file()
+        for ext in ("gro", "top"):
+            raw = CAMPAIGN.parent / "work" / sid / "raw" / f"{sid}_5_4.{ext}"
+            assert builder["destination_" + ext] == Path(inputs["raw_" + ext]) == raw
+        assert Path(inputs["forcefield_file"]) == CAMPAIGN.parent / "templates/clayff-paper-2021"
+        assert Path(inputs["molecule_template"]).is_file()
+        assert inputs["spce_source"] == inputs["molecule_template"]
 
 
 def test_replay_evidence_bytes():

@@ -41,6 +41,39 @@ the common builder settings reconstructed from the generated files.
 the planner writes each composition from the system parameters. The builder
 box height precedes preparation of the final 86.7 Å simulation cell.
 
+## Preview model preparation
+
+Run the following from the repository root, using a fresh checkout. If you
+already generated `model-inputs`, skip the first line. The second command
+checks the YAML and CSV and previews the builder command without launching it.
+
+```bash
+python -m study.inputs model-inputs
+python -m mtagent.run_claycode --case campaigns/montmorillonite_desorption/cases/case.Mt_Na_LC040_N16.yaml --dry-run
+```
+
+To build a model, install ClayCode with its unit-cell library and GROMACS
+(`gmx`). Run the second command without `--dry-run` in a fresh workspace.
+It stages the selected `.gro` and `.top` files in
+`campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/raw/`.
+
+For conversion, supply a compatible **external** ClayFF parameter file at
+`campaigns/montmorillonite_desorption/templates/clayff-paper-2021` or set
+`paths.forcefield_file` in your case. The converter reads the SPC/E charges
+from the [included water template](templates/SPCEH2O_types_8_10.txt); no
+second water file is required. Paths in the five cases are relative to
+the directory containing the YAML. Once the raw files and ClayFF are present:
+
+```bash
+python -m mtagent.prepare_case --case campaigns/montmorillonite_desorption/cases/case.Mt_Na_LC040_N16.yaml --dry-run
+```
+
+Without `--dry-run`, this converts and checks the model and writes the
+LAMMPS data and group definitions to the system's `inputs/` directory.
+Use a fresh workspace to avoid replacing existing outputs. Neither command
+starts production. See the [restart examples](../../study/checkpoints.md)
+to run a segment without rebuilding the model.
+
 ## Which settings apply?
 
 The [case files](cases) preserve earlier framework defaults, with paths

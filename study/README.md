@@ -22,6 +22,17 @@ The verifier tests input generation, not external model construction.
 
 ## 2. Sampling (Fig. 3, Figs. S1–S2, Tables S2–S4)
 
+Try `python -m study.demo --out demo-na` for Fig. 3 or
+`python -m study.demo k --out demo-k` for Fig. 4. The [offline example](demo.py)
+calls the historical `fit_final` on the time series, then passes the stability
+result and RH-local budget to the Python [manager](../mtagent/campaign_manager.py).
+It checks each decision against [saved fits](../data/study/checks.csv) and
+regenerates the corresponding next input from the segment records. The K example
+starts at the recorded pause and applies the corrected rule. It does not
+recreate the LLM review. This is a demonstration, not the historical execution
+loop: it checks the temperature, water balance, sampling interval and restart
+references, but does not read binary checkpoints or scan live simulation logs.
+
 The first GCMC block at RH 0.9 ran for 100,000 steps. Extensions ran for
 one or two million steps. The researchers reviewed the five high-RH results
 before authorizing the lower RH runs. At RH 0.3 and 0.1, each GCMC block ran

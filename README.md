@@ -15,13 +15,38 @@ humidities (RH). The [study guide](study/README.md) maps the paper to the code
 and data. The [earlier preprint](https://doi.org/10.48550/arXiv.2608.07637)
 uses a different title and figure numbering.
 
-## Check the study offline
+## Try a decision from the paper
 
 Use Python 3.10 or newer. From the root of a **source checkout**, in a new
 virtual environment:
 
 ```bash
 python -m pip install -e ".[dev]"
+python -m study.demo
+```
+
+**When can Na–LC0.4 move from RH 0.3 to 0.1?** The [demo](study/demo.py)
+fits the last million steps of each recorded window in Fig. 3. It uses the
+four fitted changes together. The step counter here starts at RH 0.3.
+
+| Steps at RH 0.3 | What the fit shows | Decision |
+| ---: | --- | --- |
+| 26 million | Basal spacing changes by −0.181 Å; the limit is 0.1 Å in magnitude. | Continue for 2 million steps |
+| 28 million | Spacing now passes, but the total water count changes by +5.10 molecules; the limit is 5. | Continue for 2 million steps |
+| 30 million | All four changes are below their limits. | Accept and prepare the RH 0.1 input |
+
+Run `python -m study.demo k` for the K–LC0.4 pause in Fig. 4. It shows why
+the corrected step counter allowed another segment, then follows the three
+extensions to acceptance. Both examples run offline using the published
+time series. They do not launch LAMMPS, call an LLM or need restart files.
+
+Add `--out demo-na` or `--out demo-k` to keep `decisions.json` and the
+LAMMPS input **previews** in a new directory. For a real simulation segment
+use the [restart examples](study/checkpoints.md) instead.
+
+## Check the study offline
+
+```bash
 python -m study.verify
 python -m pytest -q -rs
 ```
@@ -59,6 +84,7 @@ python -m study.inputs model-inputs
 python -m mtagent.plan_campaign --campaign campaigns/montmorillonite_desorption/campaign.yaml --output campaign.plan.json --markdown campaign.plan.md
 ```
 
+For a ClayCode dry run, see [model preparation](campaigns/montmorillonite_desorption/README.md#preview-model-preparation).
 The plan shows task dependencies, not a chronological log. The generic
 [framework](mtagent) includes earlier sampling policies and an optional Codex
 interface. For the paper's final criterion **use the study driver**, not the

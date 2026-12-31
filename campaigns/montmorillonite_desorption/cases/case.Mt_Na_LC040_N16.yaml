@@ -3,7 +3,7 @@ case:
   description: Campaign-generated case for Mt_Na_LC040_N16
   temperature: 300.0
 claycode:
-  work_dir: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/claycode_inputs
+  work_dir: ../../../model-inputs/examples/Mt_Na_LC040_N16/claycode_inputs
   input_yaml: Mt_Na_LC040_N16.yaml
   exp_csv: Mt_Na_LC040_N16.csv
   output_dir: Mt_Na_LC040_N16
@@ -14,16 +14,16 @@ claycode:
   - -f
   - Mt_Na_LC040_N16.yaml
 paths:
-  example_dir: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16
-  template_dir: campaigns/montmorillonite_desorption/templates
-  script_dir: scripts
-  agent_dir: mtagent
-  raw_gro: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/raw/Mt_Na_LC040_N16_5_4.gro
-  raw_top: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/raw/Mt_Na_LC040_N16_5_4.top
-  raw_dir: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/raw
-  forcefield_file: campaigns/montmorillonite_desorption/templates/clayff-paper-2021
-  generated_dir: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/generated
-  prepared_dir: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/inputs
+  example_dir: ../work/Mt_Na_LC040_N16
+  template_dir: ../templates
+  script_dir: ../../../scripts
+  agent_dir: ../../../mtagent
+  raw_gro: ../work/Mt_Na_LC040_N16/raw/Mt_Na_LC040_N16_5_4.gro
+  raw_top: ../work/Mt_Na_LC040_N16/raw/Mt_Na_LC040_N16_5_4.top
+  raw_dir: ../work/Mt_Na_LC040_N16/raw
+  forcefield_file: ../templates/clayff-paper-2021
+  generated_dir: ../work/Mt_Na_LC040_N16/generated
+  prepared_dir: ../work/Mt_Na_LC040_N16/inputs
 structure:
   claycode_model: Mt_Na_LC040_N16
   x_cells: 5
@@ -32,7 +32,7 @@ structure:
   layer_charge_per_uc: -0.4
   cation: Na
   expected_ion_count: 16
-  planner_metadata: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/claycode_inputs/Mt_Na_LC040_N16.metadata.json
+  planner_metadata: ../../../model-inputs/examples/Mt_Na_LC040_N16/claycode_inputs/Mt_Na_LC040_N16.metadata.json
   target_ion_distribution:
     bottom_external: 4
     interlayer: 8
@@ -43,8 +43,8 @@ structure:
     top_external: 4
 water:
   model: SPCE
-  spce_source: campaigns/montmorillonite_desorption/templates/SPCEH2O.txt
-  molecule_template: campaigns/montmorillonite_desorption/templates/SPCEH2O_types_8_10.txt
+  spce_source: ../templates/SPCEH2O_types_8_10.txt
+  molecule_template: ../templates/SPCEH2O_types_8_10.txt
   oxygen_type: 8
   hydrogen_type: 10
   bond_type: 1
@@ -83,7 +83,7 @@ md:
   monitor_interval: 1000
   dump_interval: 50000
 equilibration:
-  run_dir: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/equilibration
+  run_dir: ../work/Mt_Na_LC040_N16/equilibration
   soft_start_steps: 5000
   nvt_steps: 100000
   tdamp: 100.0
@@ -93,8 +93,8 @@ equilibration:
   extra_bond_per_atom: 2
   extra_angle_per_atom: 1
   extra_special_per_atom: 2
-  output_data: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/inputs/Mt_Na_LC040_N16_equilibrated.data
-  output_restart: campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/inputs/restart.pre_gcmc.final
+  output_data: ../work/Mt_Na_LC040_N16/inputs/Mt_Na_LC040_N16_equilibrated.data
+  output_restart: ../work/Mt_Na_LC040_N16/inputs/restart.pre_gcmc.final
 equilibrium:
   window_steps: 500000
   total_cv_max: 0.03
