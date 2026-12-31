@@ -69,7 +69,9 @@ def test_distributed_case_paths(tmp_path):
         for ext in ("gro", "top"):
             raw = CAMPAIGN.parent / "work" / sid / "raw" / f"{sid}_5_4.{ext}"
             assert builder["destination_" + ext] == Path(inputs["raw_" + ext]) == raw
-        assert Path(inputs["forcefield_file"]) == CAMPAIGN.parent / "templates/clayff-paper-2021"
+        clayff = Path(inputs["forcefield_file"])
+        assert clayff == CAMPAIGN.parent / "templates/clayff-paper-2021"
+        assert clayff.is_file()
         assert Path(inputs["molecule_template"]).is_file()
         assert inputs["spce_source"] == inputs["molecule_template"]
 

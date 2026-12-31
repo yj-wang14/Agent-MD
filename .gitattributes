@@ -1,2 +1,4 @@
 * text=auto eol=lf
 data/historical_replay/** -text
+# Preserve the exact CRLF bytes of the study's coefficient file.
+campaigns/montmorillonite_desorption/templates/clayff-paper-2021 -text whitespace=cr-at-eol

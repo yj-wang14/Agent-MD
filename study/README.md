@@ -102,5 +102,6 @@ Use the [data guide](../data/study/README.md) for definitions, source records,
 window lengths and exclusions. The retained study outputs can be checked
 without running a new simulation. The study logs identify LAMMPS 22 Jul 2025
 Update 2 and GROMACS 2023.3. Rebuilding atomistic structures and running
-LAMMPS would require local tools, force-field assets, generated topology and
-group files, and appropriate paths. This repository is not a turnkey rerun.
+LAMMPS requires local tools, generated topology and group files, and appropriate
+paths. The [ClayFF coefficients and SPC/E template](../campaigns/montmorillonite_desorption/templates)
+are included. This repository is not a turnkey rerun.

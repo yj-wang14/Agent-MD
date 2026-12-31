@@ -55,7 +55,6 @@ Once dependencies are installed, these checks require no network connection,
 LLM, API key, ClayCode or LAMMPS. The verifier uses temporary files and prints
 a JSON summary. Expect **5 models, 15 accepted states, 10 RH transitions and
 126 contributing simulation segments** (653,521 seconds of combined runtime).
-One framework test is skipped when the external ClayFF file is absent.
 
 The verifier regenerates the five ClayCode input pairs and the LAMMPS commands
 for each recorded segment. It checks them against hashes of the archived inputs,
@@ -102,13 +101,18 @@ without advancing time, or run one of the 16 supplied follow-up segments.
 The archive is not included in this checkout. You do not need it for
 `python -m study.verify`.
 
-Full atomistic reruns require external ClayCode, GROMACS, LAMMPS, compatible
-ClayFF parameters and local preparation of the simulation workspace.
+The [study templates](campaigns/montmorillonite_desorption/templates) include
+the ClayFF coefficients and SPC/E water file used for all five systems.
+Rebuilding and running the models still requires ClayCode with its unit-cell
+library, GROMACS, LAMMPS and a local simulation workspace.
 The code archive does not contain binary restarts, raw logs or private conversations.
 The records support independent **reanalysis** and the selected examples support
 continuation, not an exact replay of all trajectories.
-Software is distributed under the [MIT license](LICENSE).
-See [third-party notices](THIRD_PARTY_NOTICES.md) and [citation metadata](CITATION.cff).
+
+The software is distributed under the [MIT license](LICENSE). The
+[ClayFF coefficient file](THIRD_PARTY_NOTICES.md#clayff-coefficients) is
+separately licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+See [citation metadata](CITATION.cff).
 
 For the original framework snapshot accompanying the preprint, see
 [v1.0.0 (commit e7d266b)](https://github.com/yj-wang14/Agent-MD/tree/e7d266b70acc8e40f43d5ae8c7e645f2006eda47).

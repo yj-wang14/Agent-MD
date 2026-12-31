@@ -57,12 +57,9 @@ To build a model, install ClayCode with its unit-cell library and GROMACS
 It stages the selected `.gro` and `.top` files in
 `campaigns/montmorillonite_desorption/work/Mt_Na_LC040_N16/raw/`.
 
-For conversion, supply a compatible **external** ClayFF parameter file at
-`campaigns/montmorillonite_desorption/templates/clayff-paper-2021` or set
-`paths.forcefield_file` in your case. The converter reads the SPC/E charges
-from the [included water template](templates/SPCEH2O_types_8_10.txt); no
-second water file is required. Paths in the five cases are relative to
-the directory containing the YAML. Once the raw files and ClayFF are present:
+All five cases point to the included [ClayFF coefficients and SPC/E template](templates).
+Paths are relative to the directory containing each case YAML. Once the
+raw files are present, check the conversion inputs:
 
 ```bash
 python -m mtagent.prepare_case --case campaigns/montmorillonite_desorption/cases/case.Mt_Na_LC040_N16.yaml --dry-run

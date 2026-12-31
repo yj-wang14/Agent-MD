@@ -15,7 +15,9 @@ sys.modules[spec.name] = converter
 spec.loader.exec_module(converter)
 
 
-FORCEFIELD_PATH = Path(__file__).resolve().parents[1] / "assets" / "forcefields" / "clayff-paper-2021"
+FORCEFIELD_PATH = (
+    MODULE_PATH.parents[1] / "campaigns/montmorillonite_desorption/templates/clayff-paper-2021"
+)
 
 
 def write_single_atom_gro(path: Path, atom_name: str, resname: str | None = None) -> None:
@@ -46,8 +48,6 @@ Angle Coeffs # harmonic
 
 
 def test_parse_gro_recognizes_exchangeable_ba_ion_and_explicit_pair_coeff(tmp_path: Path) -> None:
-    if not FORCEFIELD_PATH.exists():
-        pytest.skip("ClayFF asset omitted pending redistribution review")
     gro = tmp_path / "ba.gro"
     write_single_atom_gro(gro, "Ba")
 
