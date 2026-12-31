@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-md"
-version = "1.1.0rc1"
+version = "1.1.0"
 description = "Agent-MD: automation of molecular simulation workflows with ClayCode and LAMMPS"
 readme = "README.md"
 requires-python = ">=3.10"

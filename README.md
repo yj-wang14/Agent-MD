@@ -67,7 +67,8 @@ is not a transcript of production supervision.
 
 ## Restart examples and scope
 
-The optional archive **Agent-MD-restart-examples.zip** contains 21 selected
+The optional [Agent-MD-restart-examples.zip](https://github.com/yj-wang14/Agent-MD/releases/download/v1.1.0/Agent-MD-restart-examples.zip)
+archive contains 21 selected
 checkpoints, not the full restart history: five after initial equilibration,
 15 accepted states and the K–LC0.4 pause at RH 0.3. The [guide](study/checkpoints.md)
 explains how to inspect them, check the four values in Fig. 4 and Section S2

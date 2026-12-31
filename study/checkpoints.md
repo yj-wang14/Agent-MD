@@ -1,6 +1,7 @@
 # Selected LAMMPS restart examples
 
-The separate archive **Agent-MD-restart-examples.zip** contains 21
+The separate [Agent-MD-restart-examples.zip](https://github.com/yj-wang14/Agent-MD/releases/download/v1.1.0/Agent-MD-restart-examples.zip)
+archive contains 21
 checkpoints from the study. These are examples, **not a complete archive**
 of the 126 simulation segments. Each example has its own folder. No setup
 with ClayCode or a language model is needed to read a saved checkpoint.

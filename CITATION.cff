@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "Please cite Agent-MD and the associated study. The related DOI identifies the earlier preprint, not a software archive."
 title: "Agent-MD"
 type: software
-version: "1.1.0rc1"
+version: "1.1.0"
+date-released: "2026-12-31"
 authors:
   - family-names: Wang
     given-names: Yijie
